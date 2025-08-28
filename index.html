@@ -1,0 +1,2544 @@
+<!DOCTYPE html>
+<!--
+Created using JS Bin
+http://jsbin.com
+
+Copyright (c) 2025 by anonymous (http://jsbin.com/muhumuneyo/1/edit)
+
+Released under the MIT license: http://jsbin.mit-license.org
+-->
+<meta name="robots" content="noindex">
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>JS Bin</title>
+<style id="jsbin-css">
+.broken-image-placeholder {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        background-color: #f3f4f6 !important;
+        border: 2px dashed #d1d5db !important;
+        border-radius: 8px !important;
+        color: #6b7280 !important;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+        font-size: 14px !important;
+        font-weight: 500 !important;
+        cursor: pointer !important;
+        transition: all 0.2s ease !important;
+        min-height: 120px !important;
+        max-width: 100% !important;
+        position: relative !important;
+        box-sizing: border-box !important;
+      }
+      
+      .broken-image-placeholder:hover {
+        background-color: #e5e7eb !important;
+        border-color: #9ca3af !important;
+        color: #374151 !important;
+      }
+      
+      .broken-image-content {
+        text-align: center !important;
+        padding: 16px !important;
+        pointer-events: none !important;
+      }
+      
+      .broken-image-icon {
+        font-size: 24px !important;
+        margin-bottom: 8px !important;
+        line-height: 1 !important;
+      }
+      
+      .broken-image-title {
+        font-weight: 600 !important;
+        margin-bottom: 4px !important;
+        color: inherit !important;
+      }
+      
+      .broken-image-instruction {
+        font-size: 12px !important;
+        opacity: 0.7 !important;
+        color: inherit !important;
+        line-height: 1.3 !important;
+      }
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap');
+
+:root {
+  --gold: #d4af37;
+  --gold-light: #f1dfa5;
+  --gold-dark: #a38a2a;
+  --cyan: #00b8d4;
+  --cyan-light: #5edfff;
+  --cyan-dark: #0088a3;
+  --dark: #121212;
+  --dark-gray: #1e1e1e;
+  --light-gray: #f5f5f5;
+  --white: #ffffff;
+  --transition: all 0.3s ease;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  --shadow-strong: 0 8px 30px rgba(0, 0, 0, 0.15);
+  --radius: 8px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: var(--dark);
+  background-color: var(--light-gray);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  position: relative;
+}
+
+h2::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  height: 4px;
+  width: 60px;
+  background: var(--gold);
+}
+
+h3 {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+p {
+  margin-bottom: 1.5rem;
+  font-size: clamp(1rem, 1.1vw, 1.1rem);
+}
+
+a {
+  text-decoration: none;
+  color: var(--cyan);
+  transition: var(--transition);
+}
+
+a:hover {
+  color: var(--gold);
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.8rem 2rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: var(--transition);
+  cursor: pointer;
+  font-size: 0.9rem;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--dark);
+  box-shadow: var(--shadow);
+}
+
+.btn-primary:hover {
+  background: var(--gold-dark);
+  color: var(--white);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-strong);
+}
+
+.btn-secondary {
+  background: var(--cyan);
+  color: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.btn-secondary:hover {
+  background: var(--cyan-dark);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-strong);
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section {
+  padding: 100px 0;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-title h2 {
+  display: inline-block;
+}
+
+.section-title h2::after {
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+}
+
+/* Header & Navigation */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  transition: var(--transition);
+}
+
+header.scrolled {
+  padding: 10px 0;
+  background-color: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  transition: var(--transition);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 1.8rem;
+  color: var(--dark);
+}
+
+.logo i {
+  color: var(--gold);
+  margin-right: 10px;
+  font-size: 1.8rem;
+}
+
+.logo span {
+  background: linear-gradient(90deg, var(--gold) 0%, var(--cyan) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+}
+
+.nav-links li {
+  margin-left: 30px;
+}
+
+.nav-links a {
+  color: var(--dark);
+  font-weight: 500;
+  position: relative;
+  white-space: nowrap;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -5px;
+  left: 0;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--cyan) 100%);
+  transition: var(--transition);
+}
+
+.nav-links a:hover {
+  color: var(--gold);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.mobile-menu-btn {
+  display: none;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--dark);
+}
+
+.mobile-menu-btn i {
+  font-size: 1.8rem;
+}
+
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 100%;
+  height: 100vh;
+  background: var(--dark);
+  padding: 80px 40px;
+  z-index: 999;
+  transition: 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.mobile-nav {
+  list-style: none;
+}
+
+.mobile-nav li {
+  margin-bottom: 30px;
+}
+
+.mobile-nav a {
+  color: var(--white);
+  font-size: 1.5rem;
+  font-weight: 600;
+  display: block;
+  padding: 10px 0;
+}
+
+.mobile-nav a:hover {
+  color: var(--gold);
+}
+
+.mobile-menu-close {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  font-size: 2rem;
+  color: var(--white);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+body.nav-open .mobile-menu {
+  right: 0;
+}
+
+body.nav-open {
+  overflow: hidden;
+}
+
+/* Hero Section */
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  background: linear-gradient(135deg, rgba(0, 184, 212, 0.1) 0%, rgba(212, 175, 55, 0.1) 100%);
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--gold-light) 0%, rgba(212, 175, 55, 0) 70%);
+  opacity: 0.6;
+  z-index: 0;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -100px;
+  left: -100px;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--cyan-light) 0%, rgba(0, 184, 212, 0) 70%);
+  opacity: 0.4;
+  z-index: 0;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+}
+
+.hero h1 {
+  margin-bottom: 1.5rem;
+}
+
+.hero p {
+  font-size: clamp(1.1rem, 1.3vw, 1.3rem);
+  margin-bottom: 2rem;
+  max-width: 600px;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 20px;
+}
+
+.hero-img {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 45%;
+  max-width: 600px;
+  z-index: 1;
+}
+
+.hero-img img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-strong);
+}
+
+/* Services Section */
+.services {
+  background-color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+
+.services::before {
+  content: '';
+  position: absolute;
+  top: -200px;
+  right: -200px;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0) 70%);
+  z-index: 0;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.service-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 40px 30px;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.service-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-strong);
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--cyan) 100%);
+  transition: var(--transition);
+  z-index: -1;
+}
+
+.service-card:hover::before {
+  height: 100%;
+  opacity: 0.05;
+}
+
+.service-icon {
+  margin-bottom: 20px;
+  font-size: 3rem;
+  color: var(--gold);
+}
+
+.service-card h3 {
+  margin-bottom: 15px;
+  font-size: 1.5rem;
+}
+
+/* Portfolio Section */
+.portfolio {
+  background-color: var(--light-gray);
+  position: relative;
+}
+
+.portfolio::after {
+  content: '';
+  position: absolute;
+  bottom: -200px;
+  left: -200px;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 184, 212, 0.1) 0%, rgba(0, 184, 212, 0) 70%);
+  z-index: 0;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 30px;
+  position: relative;
+  z-index: 1;
+}
+
+.portfolio-item {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+.portfolio-item:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-strong);
+}
+
+.portfolio-img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  display: block;
+}
+
+.portfolio-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 60%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px;
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.portfolio-item:hover .portfolio-overlay {
+  opacity: 1;
+}
+
+.portfolio-title {
+  color: var(--white);
+  margin-bottom: 5px;
+}
+
+.portfolio-category {
+  color: var(--gold);
+  font-size: 0.9rem;
+  margin-bottom: 15px;
+}
+
+.portfolio-link {
+  color: var(--white);
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+}
+
+.portfolio-link i {
+  margin-left: 5px;
+  transition: var(--transition);
+}
+
+.portfolio-link:hover i {
+  transform: translateX(5px);
+}
+
+/* About Section */
+.about {
+  background-color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+
+.about::before {
+  content: '';
+  position: absolute;
+  top: -100px;
+  left: -100px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0) 70%);
+  z-index: 0;
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.about-img {
+  position: relative;
+}
+
+.about-img img {
+  width: 100%;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.about-img::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  width: 100%;
+  height: 100%;
+  border: 4px solid var(--gold);
+  border-radius: var(--radius);
+  z-index: -1;
+}
+
+.about-text h2 {
+  text-align: left;
+  margin-bottom: 30px;
+}
+
+.about-text h2::after {
+  left: 0;
+  transform: none;
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 5px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.stat-label {
+  font-size: 1rem;
+  color: var(--dark);
+}
+
+/* Testimonials Section */
+.testimonials {
+  background-color: var(--light-gray);
+  position: relative;
+  overflow: hidden;
+}
+
+.testimonials::after {
+  content: '';
+  position: absolute;
+  bottom: -150px;
+  right: -150px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 184, 212, 0.1) 0%, rgba(0, 184, 212, 0) 70%);
+  z-index: 0;
+}
+
+.testimonial-slider {
+  position: relative;
+  z-index: 1;
+}
+
+.testimonial-container {
+  display: flex;
+  overflow: hidden;
+  position: relative;
+}
+
+.testimonial-slide {
+  min-width: 100%;
+  transition: transform 0.5s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.testimonial-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 40px;
+  box-shadow: var(--shadow);
+  max-width: 800px;
+  text-align: center;
+  position: relative;
+}
+
+.testimonial-card::before {
+  content: '"';
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  font-size: 6rem;
+  font-family: Georgia, serif;
+  color: var(--gold-light);
+  line-height: 1;
+  opacity: 0.3;
+}
+
+.testimonial-text {
+  font-size: 1.1rem;
+  font-style: italic;
+  margin-bottom: 30px;
+}
+
+.testimonial-author {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.author-img {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--gold);
+  margin-bottom: 15px;
+}
+
+.author-name {
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-bottom: 5px;
+}
+
+.author-position {
+  color: var(--gold);
+  font-size: 0.9rem;
+}
+
+.testimonial-controls {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+  gap: 15px;
+}
+
+.testimonial-btn {
+  background: none;
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.testimonial-btn:hover {
+  background: var(--gold);
+  color: var(--white);
+}
+
+.testimonial-btn i {
+  font-size: 1.2rem;
+}
+
+/* Contact Section */
+.contact {
+  background-color: var(--white);
+  position: relative;
+}
+
+.contact::before {
+  content: '';
+  position: absolute;
+  top: -100px;
+  right: -100px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0) 70%);
+  z-index: 0;
+}
+
+.contact-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 60px;
+  position: relative;
+  z-index: 1;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-item {
+  display: flex;
+  margin-bottom: 30px;
+}
+
+.contact-icon {
+  margin-right: 15px;
+  font-size: 1.5rem;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.contact-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-label {
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.contact-detail {
+  color: var(--dark);
+}
+
+.contact-form {
+  background: var(--light-gray);
+  padding: 40px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.form-control {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-radius: var(--radius);
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 2px rgba(0, 184, 212, 0.2);
+}
+
+textarea.form-control {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.form-submit {
+  margin-top: 10px;
+  width: 100%;
+}
+
+/* Footer */
+.footer {
+  background-color: var(--dark);
+  color: var(--white);
+  padding: 80px 0 30px;
+  position: relative;
+  overflow: hidden;
+}
+
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--cyan) 100%);
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  margin-bottom: 60px;
+}
+
+.footer-logo {
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+  display: inline-block;
+}
+
+.footer-text {
+  margin-bottom: 30px;
+  opacity: 0.8;
+}
+
+.footer-social {
+  display: flex;
+  gap: 15px;
+}
+
+.social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+  transition: var(--transition);
+}
+
+.social-link:hover {
+  background: var(--gold);
+  color: var(--dark);
+  transform: translateY(-3px);
+}
+
+.footer-title {
+  font-size: 1.2rem;
+  margin-bottom: 25px;
+  position: relative;
+  display: inline-block;
+}
+
+.footer-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  height: 3px;
+  width: 40px;
+  background: var(--gold);
+}
+
+.footer-links {
+  list-style: none;
+}
+
+.footer-links li {
+  margin-bottom: 12px;
+}
+
+.footer-links a {
+  color: var(--white);
+  opacity: 0.8;
+  transition: var(--transition);
+}
+
+.footer-links a:hover {
+  color: var(--gold);
+  opacity: 1;
+  padding-left: 5px;
+}
+
+.footer-contact li {
+  display: flex;
+  margin-bottom: 15px;
+}
+
+.footer-contact i {
+  margin-right: 10px;
+  color: var(--gold);
+}
+
+.copyright {
+  text-align: center;
+  padding-top: 30px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+/* Back to Top Button */
+.back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition);
+  z-index: 99;
+}
+
+.back-to-top.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.back-to-top:hover {
+  background: var(--gold-dark);
+  color: var(--white);
+  transform: translateY(-3px);
+}
+
+/* Media Queries */
+@media (max-width: 1100px) {
+  .hero-img {
+    width: 40%;
+  }
+  
+  .about-content {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 992px) {
+  .hero {
+    height: auto;
+    padding: 150px 0 100px;
+  }
+  
+  .hero-content {
+    text-align: center;
+    margin: 0 auto;
+  }
+  
+  .hero p {
+    margin: 0 auto 2rem;
+  }
+  
+  .hero-btns {
+    justify-content: center;
+  }
+  
+  .hero-img {
+    position: relative;
+    top: auto;
+    right: auto;
+    transform: none;
+    width: 80%;
+    max-width: 500px;
+    margin: 60px auto 0;
+  }
+  
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+  
+  .about-img {
+    order: 2;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .about-text {
+    order: 1;
+  }
+  
+  .about-text h2 {
+    text-align: center;
+  }
+  
+  .about-text h2::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 80px 0;
+  }
+  
+  .nav-links {
+    display: none;
+  }
+  
+  .mobile-menu-btn {
+    display: block;
+  }
+  
+  .portfolio-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+  
+  .testimonial-card {
+    padding: 30px;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero-btns {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .hero-btns .btn {
+    width: 100%;
+    text-align: center;
+  }
+  
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .about-stats {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .contact-form {
+    padding: 30px 20px;
+  }
+  
+  .back-to-top {
+    bottom: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Animations */
+.pre-animation {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.animate-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Fade In Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.8s ease forwards;
+}
+
+/* Pulse Animation */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.pulse {
+  animation: pulse 2s infinite;
+}
+
+/* Floating Animation */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Loading Animation */
+.loading {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--white);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.loading.fade-out {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loading-spinner {
+  width: 60px;
+  height: 60px;
+  border: 4px solid rgba(212, 175, 55, 0.3);
+  border-radius: 50%;
+  border-top-color: var(--gold);
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Reveal on Scroll */
+.reveal {
+  position: relative;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Fancy Gradient Text */
+.gradient-text {
+  background: linear-gradient(90deg, var(--gold) 0%, var(--cyan) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+/* Fancy Border */
+.fancy-border {
+  position: relative;
+}
+
+.fancy-border::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  width: calc(100% + 20px);
+  height: calc(100% + 20px);
+  border: 2px solid var(--gold);
+  border-radius: calc(var(--radius) + 10px);
+  opacity: 0.5;
+  z-index: -1;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-content {
+  background: var(--white);
+  border-radius: var(--radius);
+  max-width: 90%;
+  width: 800px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  transform: translateY(20px);
+  transition: transform 0.3s ease;
+}
+
+.modal.active .modal-content {
+  transform: translateY(0);
+}
+
+.modal-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--dark);
+  cursor: pointer;
+  z-index: 1;
+}
+
+.modal-body {
+  padding: 40px;
+}
+
+.modal-title {
+  margin-bottom: 20px;
+  font-size: 1.8rem;
+}
+
+/* Cursor */
+.custom-cursor {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(212, 175, 55, 0.5);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  transition: width 0.3s, height 0.3s, background 0.3s;
+  mix-blend-mode: difference;
+}
+
+.custom-cursor.active {
+  width: 50px;
+  height: 50px;
+  background: rgba(0, 184, 212, 0.3);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--light-gray);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--gold), var(--cyan));
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-dark);
+}
+
+/* Mobile Menu Button */
+@media (min-width: 768px) {
+  .mobile-menu-btn, .mobile-menu, .mobile-nav, .mobile-menu-close, .mobile-menu-btn .close-icon {
+    display: none !important;
+  }
+}
+
+/* Mobile Menu Toggle */
+.mobile-menu-btn .menu-icon {
+  display: block;
+}
+
+.mobile-menu-btn .close-icon {
+  display: none;
+}
+
+.nav-open .mobile-menu-btn .menu-icon {
+  display: none;
+}
+
+.nav-open .mobile-menu-btn .close-icon {
+  display: block;
+}
+
+/* Highlight Section */
+.highlight-section {
+  background: linear-gradient(135deg, var(--dark) 0%, var(--dark-gray) 100%);
+  color: var(--white);
+  padding: 100px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.highlight-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('https://images.pexels.com/photos/373543/pexels-photo-373543.jpeg') center/cover no-repeat;
+  opacity: 0.1;
+  z-index: 0;
+}
+
+.highlight-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.highlight-title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  margin-bottom: 30px;
+  color: var(--white);
+}
+
+.highlight-text {
+  font-size: clamp(1.1rem, 1.3vw, 1.3rem);
+  margin-bottom: 40px;
+  opacity: 0.9;
+}
+
+.highlight-cta {
+  display: inline-block;
+}
+
+/* Process Section */
+.process {
+  background-color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+
+.process::after {
+  content: '';
+  position: absolute;
+  bottom: -150px;
+  left: -150px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 184, 212, 0.1) 0%, rgba(0, 184, 212, 0) 70%);
+  z-index: 0;
+}
+
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  position: relative;
+  z-index: 1;
+}
+
+.process-step {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 40px 30px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  transition: var(--transition);
+  position: relative;
+}
+
+.process-step:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-strong);
+}
+
+.step-number {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+  color: var(--white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 auto 20px;
+}
+
+.process-step h3 {
+  margin-bottom: 15px;
+}
+
+.process-step p {
+  font-size: 1rem;
+}
+
+/* Team Section */
+.team {
+  background-color: var(--light-gray);
+  position: relative;
+}
+
+.team::before {
+  content: '';
+  position: absolute;
+  top: -100px;
+  right: -100px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0) 70%);
+  z-index: 0;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  position: relative;
+  z-index: 1;
+}
+
+.team-member {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+.team-member:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-strong);
+}
+
+.member-img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+.member-info {
+  padding: 25px 20px;
+  text-align: center;
+}
+
+.member-name {
+  font-size: 1.3rem;
+  margin-bottom: 5px;
+}
+
+.member-position {
+  color: var(--gold);
+  font-size: 0.9rem;
+  margin-bottom: 15px;
+}
+
+.member-social {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.member-social a {
+  color: var(--dark);
+  transition: var(--transition);
+}
+
+.member-social a:hover {
+  color: var(--gold);
+  transform: translateY(-3px);
+}
+
+/* CTA Section */
+.cta {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+  padding: 80px 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('https://images.pexels.com/photos/373543/pexels-photo-373543.jpeg') center/cover no-repeat;
+  opacity: 0.1;
+  z-index: 0;
+}
+
+.cta-content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.cta-title {
+  color: var(--dark);
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 20px;
+}
+
+.cta-text {
+  color: var(--dark);
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+  opacity: 0.9;
+}
+
+.cta-btn {
+  background: var(--dark);
+  color: var(--white);
+  border: 2px solid var(--dark);
+}
+
+.cta-btn:hover {
+  background: transparent;
+  color: var(--dark);
+}
+</style>
+</head>
+<body>
+
+<script id="jsbin-javascript">
+document.addEventListener('DOMContentLoaded', function() {
+    try {
+      
+    } catch (e) {
+      console.error("Error executing user script:", e);
+    }
+  });
+
+document.addEventListener('DOMContentLoaded', function() {
+    try {
+      document.addEventListener('DOMContentLoaded', function() {
+    try {
+      
+    } catch (e) {
+      console.error("Error executing user script:", e);
+    }
+  });
+    } catch (e) {
+      console.error("Error executing user script:", e);
+    }
+  });
+
+document.addEventListener('DOMContentLoaded', function() {
+    try {
+      document.addEventListener('DOMContentLoaded', function() {
+    try {
+      
+    } catch (e) {
+      console.error("Error executing user script:", e);
+    }
+  });
+
+document.addEventListener('DOMContentLoaded', function() {
+    try {
+      document.addEventListener('DOMContentLoaded', function() {
+    try {
+      
+    } catch (e) {
+      console.error("Error executing user script:", e);
+    }
+  });
+    } catch (e) {
+      console.error("Error executing user script:", e);
+    }
+  });
+    } catch (e) {
+      console.error("Error executing user script:", e);
+    }
+  });
+</script>
+</body>
+</html>
+
+    <div class="loading fade-out" style="display: none;">
+  <div class="loading-spinner"></div>
+</div>
+
+<header class="scrolled">
+  <div class="container">
+    <nav class="navbar">
+      <a href="#" class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="code" class="lucide lucide-code"><path d="m16 18 6-6-6-6"></path><path d="m8 6-6 6 6 6"></path></svg>
+        <span class="">NexusCode</span>
+      </a>
+      <ul class="nav-links">
+        <li class=""><a href="#home" class="">Home</a></li>
+        <li class=""><a href="#services" class="">Services</a></li>
+        <li class=""><a href="#portfolio" class="">Portfolio</a></li>
+        <li class=""><a href="#about" class="">About</a></li>
+        <li class=""><a href="#process" class="">Process</a></li>
+        <li class=""></li>
+        <li class=""><a href="#contact" class="">Contact</a></li>
+      </ul>
+      <button class="mobile-menu-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="menu" class="lucide lucide-menu menu-icon"><path d="M4 12h16"></path><path d="M4 18h16"></path><path d="M4 6h16"></path></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" class="lucide lucide-x close-icon"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+      </button>
+    </nav>
+  </div>
+  
+  <div class="mobile-menu">
+    <ul class="mobile-nav">
+      <li class=""><a href="#home" class="">Home</a></li>
+      <li class=""><a href="#services" class="">Services</a></li>
+      <li class=""><a href="#portfolio" class="">Portfolio</a></li>
+      <li class=""><a href="#about" class="">About</a></li>
+      <li class=""><a href="#process" class="">Process</a></li>
+      <li class=""><a href="#team" class="">Team</a></li>
+      <li class=""><a href="#contact" class="">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<section id="home" class="hero">
+  <div class="container">
+    <div class="hero-content animate-in" data-animate="">
+      <h1 class="">Transforming Ideas into <span class="gradient-text">Digital Excellence</span></h1>
+      <p class="">We build stunning, high-performance websites and applications that elevate your brand and drive business growth. We'll help you realize your true digital potential.</p>
+      <div class="hero-btns">
+        <a href="#portfolio" class="btn btn-primary">View Our Work</a>
+        <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-img float animate-in" data-animate="">
+      <img src="https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg" alt="Digital workspace with code" loading="lazy" data-broken-image-processed="true">
+    </div>
+  </div>
+</section>
+
+<section id="services" class="services section">
+  <div class="container">
+    <div class="section-title animate-in pre-animation" data-animate="">
+      <h2 class="">Our Services</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card animate-in pre-animation" data-animate="">
+        <div class="service-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="layout" class="lucide lucide-layout"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path><path d="M9 21V9"></path></svg>
+        </div>
+        <h3 class="">Web Design</h3>
+        <p class="">We create stunning, user-friendly websites that captivate your audience and reflect your brand's unique identity. Our designs are not just beautiful—they're strategically crafted to convert visitors into customers.</p>
+      </div>
+      <div class="service-card animate-in pre-animation" data-animate="">
+        <div class="service-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="code" class="lucide lucide-code"><path d="m16 18 6-6-6-6"></path><path d="m8 6-6 6 6 6"></path></svg>
+        </div>
+        <h3 class="">Web Development</h3>
+        <p class="">Our expert developers build robust, scalable websites and applications using the latest technologies. We focus on clean code, performance optimization, and seamless functionality across all devices and browsers.</p>
+      </div>
+      <div class="service-card animate-in pre-animation" data-animate="">
+        <div class="service-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="smartphone" class="lucide lucide-smartphone"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg>
+        </div>
+        <h3 class="">Mobile Development</h3>
+        <p class="">We develop intuitive, feature-rich mobile websites that provide exceptional user experiences. Whether you need a native site or a cross-platform solution, we deliver mobile products that engage and perform.</p>
+      </div>
+      <div class="service-card animate-in pre-animation" data-animate="">
+        <div class="service-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shopping-cart" class="lucide lucide-shopping-cart"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg>
+        </div>
+        <h3 class="">E-Commerce Solutions</h3>
+        <p class="">Transform your business with our custom e-commerce solutions. We build secure, scalable online stores that drive sales, streamline operations, and provide seamless shopping experiences for your customers.</p>
+      </div>
+      <div class="service-card animate-in pre-animation" data-animate="">
+        <div class="service-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="bar-chart" class="lucide lucide-bar-chart"><line x1="12" x2="12" y1="20" y2="10"></line><line x1="18" x2="18" y1="20" y2="4"></line><line x1="6" x2="6" y1="20" y2="16"></line></svg>
+        </div>
+        <h3 class="">Digital Marketing</h3>
+        <p class="">Maximize your online presence with our comprehensive digital marketing strategies. From SEO and content marketing to social media and PPC campaigns, we help you reach your target audience and achieve measurable results.</p>
+      </div>
+      <div class="service-card animate-in pre-animation" data-animate="">
+        <div class="service-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="refresh-cw" class="lucide lucide-refresh-cw"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg>
+        </div>
+        <h3 class="">Maintenance &amp; Support</h3>
+        <p class="">Keep your digital assets running smoothly with our reliable maintenance and support services. We provide regular updates, security monitoring, performance optimization, and responsive technical support.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="highlight-section animate-in pre-animation" data-animate="">
+  <div class="container">
+    <div class="highlight-content">
+      <h2 class="highlight-title">Crafting Digital Experiences That Inspire</h2>
+      <p class="highlight-text">We combine technical expertise with creative innovation to deliver solutions that exceed expectations. Our collaborative approach ensures that your vision comes to life exactly as you imagined—or better.</p>
+      <a href="#contact" class="btn btn-primary highlight-cta">Start Your Project</a>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio" class="portfolio section">
+  <div class="container">
+    <div class="section-title animate-in pre-animation" data-animate="">
+      <h2 class="">Grow Your Online Presence</h2>
+    </div>
+    <div class="portfolio-grid">
+      <div class="portfolio-item animate-in pre-animation" data-animate="">
+        <img src="https://images.pexels.com/photos/196644/pexels-photo-196644.jpeg" alt="E-commerce website design" class="portfolio-img" loading="lazy" data-broken-image-processed="true">
+        <div class="portfolio-overlay">
+          <h3 class="portfolio-title">LuxeMarket</h3>
+          <p class="portfolio-category">E-Commerce Development</p>
+          <a href="#" class="portfolio-link">View Project <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" class="lucide lucide-arrow-right"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+        </div>
+      </div>
+      <div class="portfolio-item animate-in pre-animation" data-animate="">
+        <img src="https://images.pexels.com/photos/326503/pexels-photo-326503.jpeg" alt="Mobile app interface" class="portfolio-img" loading="lazy" data-broken-image-processed="true">
+        <div class="portfolio-overlay">
+          <h3 class="portfolio-title">FitTrack Pro</h3>
+          <p class="portfolio-category">Mobile App Development</p>
+          <a href="#" class="portfolio-link">View Project <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" class="lucide lucide-arrow-right"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+        </div>
+      </div>
+      <div class="portfolio-item animate-in pre-animation" data-animate="">
+        <img src="https://images.pexels.com/photos/1779487/pexels-photo-1779487.jpeg" alt="Corporate website redesign" class="portfolio-img" loading="lazy" data-broken-image-processed="true">
+        <div class="portfolio-overlay">
+          <h3 class="portfolio-title">Global Finance</h3>
+          <p class="portfolio-category">Corporate Website</p>
+          <a href="#" class="portfolio-link">View Project <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" class="lucide lucide-arrow-right"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+        </div>
+      </div>
+      <div class="portfolio-item animate-in pre-animation" data-animate="">
+        <img src="https://images.pexels.com/photos/265087/pexels-photo-265087.jpeg" alt="Restaurant website" class="portfolio-img" loading="lazy" data-broken-image-processed="true">
+        <div class="portfolio-overlay">
+          <h3 class="portfolio-title">Savory Bites</h3>
+          <p class="portfolio-category">Restaurant Website</p>
+          <a href="#" class="portfolio-link">View Project <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" class="lucide lucide-arrow-right"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+        </div>
+      </div>
+      <div class="portfolio-item animate-in pre-animation" data-animate="">
+        <img src="https://images.pexels.com/photos/5082579/pexels-photo-5082579.jpeg" alt="Educational platform" class="portfolio-img" loading="lazy" data-broken-image-processed="true">
+        <div class="portfolio-overlay">
+          <h3 class="portfolio-title">EduLearn</h3>
+          <p class="portfolio-category">Educational Platform</p>
+          <a href="#" class="portfolio-link">View Project <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" class="lucide lucide-arrow-right"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+        </div>
+      </div>
+      <div class="portfolio-item animate-in pre-animation" data-animate="">
+        <img src="https://images.pexels.com/photos/3182812/pexels-photo-3182812.jpeg" alt="Startup website" class="portfolio-img" loading="lazy" data-broken-image-processed="true">
+        <div class="portfolio-overlay">
+          <h3 class="portfolio-title">InnovateTech</h3>
+          <p class="portfolio-category">Startup Website</p>
+          <a href="#" class="portfolio-link">View Project <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" class="lucide lucide-arrow-right"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about section">
+  <div class="container">
+    <div class="about-content">
+      <div class="about-img animate-in pre-animation" data-animate="">
+        <img src="https://images.pexels.com/photos/3182811/pexels-photo-3182811.jpeg" alt="Our team collaborating" loading="lazy" data-broken-image-processed="true">
+      </div>
+      <div class="about-text animate-in pre-animation" data-animate="">
+        <h2 class="">About Us</h2>
+        <p class="">NexusCode is a premier web development agency with a passion for crafting exceptional digital experiences. Since 2025, the agency has evolved into a full-service digital partner, aiming to serve clients worldwide.</p>
+        <p class="">Our mission is simple: to help businesses succeed online through innovative technology solutions and strategic digital marketing. We believe in collaborative partnerships, transparent communication, and delivering results that exceed expectations.</p>
+        <p class="">What sets us apart is our commitment to excellence in every project we undertake. We don't just build websites—we create digital assets that drive business growth and provide measurable ROI. Well we might be lacking in experience, we make up for in quality</p>
+        <div class="about-stats">
+          <div class="stat-item">
+            <div class="stat-number">0</div>
+            <div class="stat-label">Projects Completed</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">0</div>
+            <div class="stat-label">Happy Clients</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">0</div>
+            <div class="stat-label">Team Members</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">1</div>
+            <div class="stat-label">Years Experience</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process" class="process section">
+  <div class="container">
+    <div class="section-title animate-in pre-animation" data-animate="">
+      <h2 class="">Our Process</h2>
+    </div>
+    <div class="process-steps">
+      <div class="process-step animate-in pre-animation" data-animate="">
+        <div class="step-number">1</div>
+        <h3 class="">Discovery</h3>
+        <p class="">We begin by understanding your business, goals, target audience, and project requirements. This crucial phase lays the foundation for a successful project.</p>
+      </div>
+      <div class="process-step animate-in pre-animation" data-animate="">
+        <div class="step-number">2</div>
+        <h3 class="">Planning</h3>
+        <p class="">Based on our findings, we create a detailed project roadmap, including sitemap, wireframes, and technical specifications to guide the development process.</p>
+      </div>
+      <div class="process-step animate-in pre-animation" data-animate="">
+        <div class="step-number">3</div>
+        <h3 class="">Design</h3>
+        <p class="">Our designers create visually stunning mockups that align with your brand identity and user experience goals, ensuring an engaging and intuitive interface.</p>
+      </div>
+      <div class="process-step animate-in pre-animation" data-animate="">
+        <div class="step-number">4</div>
+        <h3 class="">Development</h3>
+        <p class="">Our development team brings the designs to life, writing clean, efficient code and implementing all required functionality for a seamless user experience.</p>
+      </div>
+      <div class="process-step animate-in pre-animation" data-animate="">
+        <div class="step-number">5</div>
+        <h3 class="">Testing</h3>
+        <p class="">We rigorously test all aspects of your website or application across devices and browsers to ensure flawless performance and functionality.</p>
+      </div>
+      <div class="process-step animate-in pre-animation" data-animate="">
+        <div class="step-number">6</div>
+        <h3 class="">Launch &amp; Support</h3>
+        <p class="">After successful testing and your approval, we launch your project and provide ongoing support and maintenance to ensure continued success.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section id="team" class="team section">
+  <div class="container">
+    <div class="section-title animate-in pre-animation" data-animate="">
+      
+    </div>
+    
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container">
+    <div class="cta-content animate-in pre-animation" data-animate="">
+      <h2 class="cta-title">Ready to Transform Your Digital Presence?</h2>
+      <p class="cta-text">Let's collaborate to create a stunning website or application that elevates your brand and drives business growth.</p>
+      <a href="#contact" class="btn cta-btn">Get Started Today</a>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact section">
+  <div class="container">
+    <div class="section-title animate-in pre-animation" data-animate="">
+      <h2 class="">Contact Us</h2>
+    </div>
+    <div class="contact-content">
+      <div class="contact-info animate-in pre-animation" data-animate="">
+        <h3 class="">Get in Touch</h3>
+        <p class="">Have a project in mind or want to learn more about our services? Contact us today and let's discuss how we can help you achieve your digital goals.</p>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="map-pin" class="lucide lucide-map-pin"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          </div>
+          <div class="contact-text">
+            <div class="contact-label">Address</div>
+            <div class="contact-detail">123 Tech Boulevard, Digital City, CA 94103</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="phone" class="lucide lucide-phone"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>
+          </div>
+          <div class="contact-text">
+            <div class="contact-label">Phone</div>
+            <div class="contact-detail">(555) 123-4567</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="mail" class="lucide lucide-mail"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg>
+          </div>
+          <div class="contact-text">
+            <div class="contact-label">Email</div>
+            <div class="contact-detail">info@nexuscode.com</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="clock" class="lucide lucide-clock"><path d="M12 6v6l4 2"></path><circle cx="12" cy="12" r="10"></circle></svg>
+          </div>
+          <div class="contact-text">
+            <div class="contact-label">Working Hours</div>
+            <div class="contact-detail">Monday - Friday: 9AM - 6PM</div>
+          </div>
+        </div>
+      </div>
+      <form class="contact-form animate-in pre-animation" data-animate="">
+        <div class="form-group">
+          <label for="name" class="form-label">Your Name</label>
+          <input type="text" id="name" class="form-control" required="">
+        </div>
+        <div class="form-group">
+          <label for="email" class="form-label">Your Email</label>
+          <input type="email" id="email" class="form-control" required="">
+        </div>
+        <div class="form-group">
+          <label for="subject" class="form-label">Subject</label>
+          <input type="text" id="subject" class="form-control" required="">
+        </div>
+        <div class="form-group">
+          <label for="message" class="form-label">Your Message</label>
+          <textarea id="message" class="form-control" required=""></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary form-submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-info">
+        <a href="#" class="footer-logo">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="code" class="lucide lucide-code"><path d="m16 18 6-6-6-6"></path><path d="m8 6-6 6 6 6"></path></svg>
+          <span class="">NexusCode</span>
+        </a>
+        <p class="footer-text">We create stunning, high-performance websites and applications that elevate your brand and drive business growth.</p>
+        <div class="footer-social">
+          <a href="#" class="social-link"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="facebook" class="lucide lucide-facebook"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+          <a href="#" class="social-link"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="twitter" class="lucide lucide-twitter"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg></a>
+          <a href="#" class="social-link"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="instagram" class="lucide lucide-instagram"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg></a>
+          <a href="#" class="social-link"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="linkedin" class="lucide lucide-linkedin"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+        </div>
+      </div>
+      <div class="footer-nav">
+        <h4 class="footer-title">Quick Links</h4>
+        <ul class="footer-links">
+          <li class=""></li>
+          <li class=""><a href="#services" class="">Services</a></li>
+          <li class=""></li>
+          <li class=""><a href="#about" class="">About Us</a></li>
+          <li class=""><a href="#contact" class="">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-nav">
+        <h4 class="footer-title">Services</h4>
+        <ul class="footer-links">
+          <li class=""><a href="#services" class="">Web Design</a></li>
+          <li class=""><a href="#services" class="">Web Development</a></li>
+          <li class=""><a href="#services" class="">Mobile Development</a></li>
+          <li class=""><a href="#services" class="">E-Commerce Solutions</a></li>
+          <li class=""><a href="#services" class="">Digital Marketing</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4 class="footer-title">Contact Us</h4>
+        <ul class="footer-links">
+          
+          
+          <li class=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="mail" class="lucide lucide-mail"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg> info@nexuscode.com</li>
+          <li class=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="clock" class="lucide lucide-clock"><path d="M12 6v6l4 2"></path><circle cx="12" cy="12" r="10"></circle></svg> Monday - Friday: 9AM - 6PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <p class="">© 2025 NexusCode. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<a href="#home" class="back-to-top active">
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-up" class="lucide lucide-chevron-up"><path d="m18 15-6-6-6 6"></path></svg>
+</a>
+
+<!-- Modal Template -->
+<div class="modal" id="portfolio-modal">
+  <div class="modal-content">
+    <button class="modal-close"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" class="lucide lucide-x"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+    <div class="modal-body">
+      <h2 class="modal-title">Project Details</h2>
+      <div class="modal-project-content"></div>
+    </div>
+  </div>
+</div>
+
+
+    <script>
+      
+  document.addEventListener('DOMContentLoaded', function() {
+    try {
+      
+// Initialize Lucide Icons
+if (typeof lucide !== 'undefined') {
+  lucide.createIcons();
+}
+
+// Loading Animation
+window.addEventListener('load', function() {
+  const loading = document.querySelector('.loading');
+  if (loading) {
+    loading.classList.add('fade-out');
+    setTimeout(() => {
+      loading.style.display = 'none';
+    }, 500);
+  }
+});
+
+// Mobile Menu Toggle
+const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+const body = document.body;
+
+if (mobileMenuBtn) {
+  mobileMenuBtn.addEventListener('click', () => {
+    body.classList.toggle('nav-open');
+  });
+}
+
+// Close mobile menu when clicking on a nav link
+const mobileNavLinks = document.querySelectorAll('.mobile-nav a');
+mobileNavLinks.forEach(link => {
+  link.addEventListener('click', () => {
+    body.classList.remove('nav-open');
+  });
+});
+
+// Sticky Header
+const header = document.querySelector('header');
+let scrollPosition = 0;
+
+function handleScroll() {
+  const currentScroll = window.pageYOffset;
+  
+  if (currentScroll > 100) {
+    header.classList.add('scrolled');
+  } else {
+    header.classList.remove('scrolled');
+  }
+  
+  scrollPosition = currentScroll;
+}
+
+window.addEventListener('scroll', handleScroll);
+
+// Smooth Scroll for Anchor Links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    
+    const targetId = this.getAttribute('href');
+    if (targetId === '#') return;
+    
+    const targetElement = document.querySelector(targetId);
+    if (targetElement) {
+      const headerHeight = document.querySelector('header').offsetHeight;
+      const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+      
+      window.scrollTo({
+        top: targetPosition,
+        behavior: 'smooth'
+      });
+    }
+  });
+});
+
+// Back to Top Button
+const backToTopButton = document.querySelector('.back-to-top');
+
+function toggleBackToTopButton() {
+  if (window.pageYOffset > 300) {
+    backToTopButton.classList.add('active');
+  } else {
+    backToTopButton.classList.remove('active');
+  }
+}
+
+window.addEventListener('scroll', toggleBackToTopButton);
+
+// Testimonial Slider
+const testimonialContainer = document.querySelector('.testimonial-container');
+const testimonialSlides = document.querySelectorAll('.testimonial-slide');
+const prevButton = document.querySelector('.prev-testimonial');
+const nextButton = document.querySelector('.next-testimonial');
+let currentSlide = 0;
+
+function updateTestimonialSlider() {
+  if (!testimonialContainer) return;
+  testimonialContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
+}
+
+if (prevButton && nextButton) {
+  prevButton.addEventListener('click', () => {
+    currentSlide = (currentSlide > 0) ? currentSlide - 1 : testimonialSlides.length - 1;
+    updateTestimonialSlider();
+  });
+  
+  nextButton.addEventListener('click', () => {
+    currentSlide = (currentSlide < testimonialSlides.length - 1) ? currentSlide + 1 : 0;
+    updateTestimonialSlider();
+  });
+}
+
+// Auto-rotate testimonials
+let testimonialInterval;
+
+function startTestimonialInterval() {
+  if (testimonialSlides.length <= 1) return;
+  testimonialInterval = setInterval(() => {
+    currentSlide = (currentSlide < testimonialSlides.length - 1) ? currentSlide + 1 : 0;
+    updateTestimonialSlider();
+  }, 5000);
+}
+
+function stopTestimonialInterval() {
+  clearInterval(testimonialInterval);
+}
+
+if (testimonialContainer) {
+  startTestimonialInterval();
+  
+  testimonialContainer.addEventListener('mouseenter', stopTestimonialInterval);
+  testimonialContainer.addEventListener('mouseleave', startTestimonialInterval);
+}
+
+// Form Submission
+const contactForm = document.querySelector('.contact-form');
+
+if (contactForm) {
+  contactForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Simple form validation
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const subject = document.getElementById('subject').value;
+    const message = document.getElementById('message').value;
+    
+    if (!name || !email || !subject || !message) {
+      alert('Please fill out all fields');
+      return;
+    }
+    
+    // Here you would normally send the form data to a server
+    // For demo purposes, we'll just show a success message
+    const formElements = contactForm.elements;
+    for (let i = 0; i < formElements.length; i++) {
+      formElements[i].disabled = true;
+    }
+    
+    const submitButton = contactForm.querySelector('.form-submit');
+    const originalText = submitButton.textContent;
+    submitButton.textContent = 'Sending...';
+    
+    // Simulate form submission
+    setTimeout(() => {
+      alert('Your message has been sent successfully!');
+      contactForm.reset();
+      
+      for (let i = 0; i < formElements.length; i++) {
+        formElements[i].disabled = false;
+      }
+      
+      submitButton.textContent = originalText;
+    }, 1500);
+  });
+}
+
+// Portfolio Modal
+const portfolioItems = document.querySelectorAll('.portfolio-item');
+const portfolioModal = document.getElementById('portfolio-modal');
+const modalClose = document.querySelector('.modal-close');
+const modalContent = document.querySelector('.modal-project-content');
+
+function openModal(title, category, imageSrc) {
+  if (!portfolioModal) return;
+  
+  // Create modal content
+  modalContent.innerHTML = `
+    <div class="modal-project-img">
+      <img src="${imageSrc}" alt="${title}" loading="lazy">
+    </div>
+    <h3>${title}</h3>
+    <p class="modal-project-category">${category}</p>
+    <div class="modal-project-description">
+      <p>This is a detailed description of the ${title} project. Here we would include information about the client, the challenge they faced, our approach to solving it, and the results achieved.</p>
+      <p>The project involved designing and developing a custom solution that met the client's specific needs and exceeded their expectations.</p>
+    </div>
+    <div class="modal-project-details">
+      <div class="detail-item">
+        <h4>Client</h4>
+        <p>Client Name</p>
+      </div>
+      <div class="detail-item">
+        <h4>Date</h4>
+        <p>January 2025</p>
+      </div>
+      <div class="detail-item">
+        <h4>Services</h4>
+        <p>${category}</p>
+      </div>
+    </div>
+  `;
+  
+  // Open modal
+  portfolioModal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  if (!portfolioModal) return;
+  
+  portfolioModal.classList.remove('active');
+  document.body.style.overflow = '';
+  
+  // Clear modal content after transition
+  setTimeout(() => {
+    modalContent.innerHTML = '';
+  }, 300);
+}
+
+// Add click event to portfolio items
+portfolioItems.forEach(item => {
+  item.addEventListener('click', () => {
+    const title = item.querySelector('.portfolio-title').textContent;
+    const category = item.querySelector('.portfolio-category').textContent;
+    const imageSrc = item.querySelector('.portfolio-img').src;
+    
+    openModal(title, category, imageSrc);
+  });
+});
+
+// Close modal when clicking the close button
+if (modalClose) {
+  modalClose.addEventListener('click', closeModal);
+}
+
+// Close modal when clicking outside the content
+if (portfolioModal) {
+  portfolioModal.addEventListener('click', (e) => {
+    if (e.target === portfolioModal) {
+      closeModal();
+    }
+  });
+}
+
+// Close modal with Escape key
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && portfolioModal.classList.contains('active')) {
+    closeModal();
+  }
+});
+
+// Scroll Animation
+requestAnimationFrame(() => {
+  document.querySelectorAll('[data-animate]').forEach(el => el.classList.add('pre-animation'));
+  
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.remove('pre-animation');
+        entry.target.classList.add('animate-in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -10% 0px' });
+  
+  document.querySelectorAll('[data-animate]').forEach(el => io.observe(el));
+});
+
+// Stats Counter Animation
+function animateStats() {
+  const stats = document.querySelectorAll('.stat-number');
+  
+  stats.forEach(stat => {
+    const target = parseInt(stat.textContent, 10);
+    const duration = 2000; // ms
+    const step = target / (duration / 16); // 60fps
+    let current = 0;
+    
+    function updateStat() {
+      current += step;
+      if (current < target) {
+        stat.textContent = Math.floor(current);
+        requestAnimationFrame(updateStat);
+      } else {
+        stat.textContent = target;
+      }
+    }
+    
+    // Start animation when element is in viewport
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          stat.textContent = '0';
+          requestAnimationFrame(updateStat);
+          io.unobserve(entry.target);
+        }
+      });
+    });
+    
+    io.observe(stat);
+  });
+}
+
+// Call the stats animation function
+animateStats();
+
+// Custom Cursor (Optional)
+function createCustomCursor() {
+  const cursor = document.createElement('div');
+  cursor.classList.add('custom-cursor');
+  document.body.appendChild(cursor);
+  
+  document.addEventListener('mousemove', (e) => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+  
+  // Add active class on interactive elements
+  const interactiveElements = document.querySelectorAll('a, button, input, textarea, .portfolio-item, .service-card');
+  interactiveElements.forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('active'));
+el.addEventListener('mouseleave', () => cursor.classList.remove('active'));
+  });
+}
+
+// Uncomment to enable custom cursor
+// createCustomCursor();
+    } catch (e) {
+      console.error("Error executing user script:", e);
+    }
+  });
+  
+    </script>
+
+
+    <script>
+      
+  document.addEventListener('DOMContentLoaded', function() {
+    try {
+      
+    } catch (e) {
+      console.error("Error executing user script:", e);
+    }
+  });
+  
+    </script>
+
+
+    <script>
+      
+  document.addEventListener('DOMContentLoaded', function() {
+    try {
+      document.addEventListener('DOMContentLoaded', function() {
+    try {
+      
+    } catch (e) {
+      console.error("Error executing user script:", e);
+    }
+  });
+    } catch (e) {
+      console.error("Error executing user script:", e);
+    }
+  });
+  
+    </script>
+    <script>
+      
+  document.addEventListener('DOMContentLoaded', function() {
+    try {
+      document.addEventListener('DOMContentLoaded', function() {
+    try {
+      
+    } catch (e) {
+      console.error("Error executing user script:", e);
+    }
+  });
+
+document.addEventListener('DOMContentLoaded', function() {
+    try {
+      document.addEventListener('DOMContentLoaded', function() {
+    try {
+      
+    } catch (e) {
+      console.error("Error executing user script:", e);
+    }
+  });
+    } catch (e) {
+      console.error("Error executing user script:", e);
+    }
+  });
+    } catch (e) {
+      console.error("Error executing user script:", e);
+    }
+  });
+  
+    </script>
+
